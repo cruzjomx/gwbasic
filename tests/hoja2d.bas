@@ -1,0 +1,64 @@
+10 REM ======================================================================
+20 REM  PRUEBA 2: HOJA DE CALCULO 2D (GW-BASIC 3.23)
+30 REM  Verifica: OPTION BASE 1, DIM C(5,5), LOCATE, COLOR, PRINT USING
+40 REM ======================================================================
+50 OPTION BASE 1: KEY OFF
+60 DIM C(5,5), RUBRO$(5)
+70 FOR I%=1 TO 5: READ RUBRO$(I%): NEXT I%
+80 FOR F%=1 TO 5
+90   FOR K%=1 TO 5
+100    READ C(F%,K%)
+110  NEXT K%
+120 NEXT F%
+130 REM --- Dibujar hoja completa con totales por fila y columna ---
+140 CLS: COLOR 15,1
+150 LOCATE 1,1: PRINT SPACE$(80);
+160 LOCATE 1,18: PRINT "HOJA DE CALCULO 2D - MATRIZ C(5,5) [GW-BASIC]"
+170 COLOR 11,0
+180 LOCATE 3,3: PRINT "RUBRO         ENE      FEB      MAR      ABR      MAY     TOTAL     PROM"
+190 LOCATE 4,3: PRINT STRING$(74,"-")
+200 COLOR 7,0
+210 GRAN.TOT=0
+220 FOR F%=1 TO 5
+230   LOCATE 4+F%,3: COLOR 14,0: PRINT RUBRO$(F%);: COLOR 7,0
+240   SUMF=0
+250   FOR K%=1 TO 5
+260     LOCATE 4+F%, 13+(K%-1)*9
+270     PRINT USING "#####.##"; C(F%,K%);
+280     SUMF=SUMF+C(F%,K%)
+290   NEXT K%
+300   LOCATE 4+F%,58: COLOR 10,0: PRINT USING "######.##"; SUMF;
+310   LOCATE 4+F%,68: COLOR 11,0: PRINT USING "#####.##"; SUMF/5;
+320   GRAN.TOT=GRAN.TOT+SUMF
+330 NEXT F%
+340 COLOR 7,0: LOCATE 10,3: PRINT STRING$(74,"-")
+350 LOCATE 11,3: COLOR 14,0: PRINT "TOT. MES ";: COLOR 10,0
+360 FOR K%=1 TO 5
+370   SUMC=0
+380   FOR F%=1 TO 5: SUMC=SUMC+C(F%,K%): NEXT F%
+390   LOCATE 11, 13+(K%-1)*9
+400   PRINT USING "#####.##"; SUMC;
+410 NEXT K%
+420 LOCATE 11,58: COLOR 15,2: PRINT USING "######.##"; GRAN.TOT;
+430 COLOR 7,0
+440 LOCATE 14,3: PRINT "Comandos: [E] Editar celda  [R] Recalcular  [S] Salir"
+450 LOCATE 15,3: PRINT "Esperando opcion... ";
+460 K$=INKEY$: IF K$="" THEN 460
+470 K$=UCASE$(K$)
+480 IF K$="S" OR ASC(K$)=27 THEN 600
+490 IF K$="R" THEN 140
+500 IF K$<>"E" THEN 460
+510 LOCATE 17,3: INPUT "Fila (1-5): ", EF%
+520 IF EF%<1 OR EF%>5 THEN 140
+530 LOCATE 18,3: INPUT "Columna (1-5): ", EC%
+540 IF EC%<1 OR EC%>5 THEN 140
+550 LOCATE 19,3: INPUT "Nuevo valor: ", NV
+560 C(EF%,EC%)=NV
+570 GOTO 140
+600 CLS: COLOR 7,0: KEY ON: END
+700 DATA "Ventas   ","Servicios","Licencias","Soporte  ","Otros    "
+710 DATA 1250.5, 1310.0, 1420.25, 1380.0, 1590.75
+720 DATA  420.0,  465.5,  510.0,   495.0,  610.25
+730 DATA  890.0,  920.0,  875.5,   940.0, 1020.0
+740 DATA  310.25, 340.0,  355.0,   380.5,  410.0
+750 DATA  120.0,  145.0,  130.75,  160.0,  195.5

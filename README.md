@@ -1,4 +1,3 @@
-[README.md](https://github.com/user-attachments/files/36460752/README.md)
 # GW-BASIC 3.23 (Linux / macOS / Windows)
 
 A clean-room **C99** implementation of the classic **Microsoft GW-BASIC 3.23** interpreter, featuring a full-screen interactive console, bidirectional scrolling editor over `LIST`, automatic terminal resize handling, CGA graphics (`SCREEN 1` / `SCREEN 2` via SDL2), and synthesized audio (`BEEP`, `SOUND`, `PLAY` MML).
