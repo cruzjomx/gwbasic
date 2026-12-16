@@ -1,0 +1,16 @@
+# Compiled C artifacts
+*.o
+*.obj
+*.exe
+gwbasic
+VANGUARD.SAV
+
+# Web / Node / OS files
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example

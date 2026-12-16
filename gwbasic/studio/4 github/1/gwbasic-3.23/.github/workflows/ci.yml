@@ -1,0 +1,56 @@
+name: Cross-Platform Build & Test
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install SDL2 dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential pkg-config libsdl2-dev
+      - name: Build with SDL2 (-Werror)
+        run: |
+          make clean
+          make CFLAGS="-std=c99 -Wall -Wextra -Werror -O2 -D_POSIX_C_SOURCE=200809L"
+      - name: Build without SDL2 (-Werror)
+        run: |
+          make clean
+          make NO_SDL2=1 CFLAGS="-std=c99 -Wall -Wextra -Werror -O2 -D_POSIX_C_SOURCE=200809L"
+      - name: Run interpreter smoke test
+        run: |
+          printf '10 PRINT "CI-OK"\nRUN\nSYSTEM\n' | ./gwbasic
+
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install SDL2 via Homebrew
+        run: brew install sdl2 pkg-config
+      - name: Build with SDL2 (-Werror)
+        run: |
+          make clean
+          make CFLAGS="-std=c99 -Wall -Wextra -Werror -O2 -D_POSIX_C_SOURCE=200809L -D_DARWIN_C_SOURCE"
+      - name: Build without SDL2 (-Werror)
+        run: |
+          make clean
+          make NO_SDL2=1 CFLAGS="-std=c99 -Wall -Wextra -Werror -O2 -D_POSIX_C_SOURCE=200809L -D_DARWIN_C_SOURCE"
+      - name: Run interpreter smoke test
+        run: |
+          printf '10 PRINT "MAC-OK"\nRUN\nSYSTEM\n' | ./gwbasic
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build with MSVC / GCC via build_windows.bat
+        shell: cmd
+        run: |
+          call build_windows.bat
+          gwbasic.exe < NUL
